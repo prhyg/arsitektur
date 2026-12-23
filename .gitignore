@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+.venv-win/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing cache
+.pytest_cache/
+
+# Linter cache
+.ruff_cache/
