@@ -23,3 +23,25 @@ def inverse(v: float, w: float, wheel_base: float) -> tuple[float, float]:
     v_left = v - w * wheel_base / 2.0
     v_right = v + w * wheel_base / 2.0
     return v_left, v_right
+
+def odometry_from_ticks(
+    ticks_l, ticks_r, ticks_per_rev,
+    wheel_radius, wheel_base
+):
+    import math
+
+    if ticks_per_rev <= 0:
+        raise ValueError("ticks_per_rev must be positive")
+    if wheel_radius <= 0 or wheel_base <= 0:
+        raise ValueError("Wheel dimensions must be positive")
+
+    dl = 2 * math.pi * wheel_radius * ticks_l / ticks_per_rev
+    dr = 2 * math.pi * wheel_radius * ticks_r / ticks_per_rev
+
+    distance = (dl + dr) / 2
+    dtheta = (dr - dl) / wheel_base
+
+    dx = distance * math.cos(dtheta / 2)
+    dy = distance * math.sin(dtheta / 2)
+
+    return dx, dy, dtheta
